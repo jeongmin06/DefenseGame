@@ -2,6 +2,8 @@
 
 .NET 9 ASP.NET Core HTTP 서버다. 진행도, 스테이지 클리어, 스테이지별 편성과 스킬 프리셋을 사용자 단위 Actor로 처리한다.
 
+C++ 전환의 첫 단계인 Actor 런타임과 테스트는 [cpp/README.md](cpp/README.md)에 있다. 현재 Godot이 사용하는 실행 서버는 여전히 이 C# 서버다.
+
 ## 실행과 테스트
 
 ```sh
