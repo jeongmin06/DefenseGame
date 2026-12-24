@@ -14,6 +14,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  cpp-actor:
+    name: C++ actor consumer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout public repository
+        uses: actions/checkout@v7
+
+      - name: Configure C++ server module
+        run: cmake -S server/cpp -B /tmp/defensegame-cpp-ci -DCMAKE_BUILD_TYPE=Debug
+
+      - name: Build C++ server module
+        run: cmake --build /tmp/defensegame-cpp-ci --parallel
+
+      - name: Test C++ server module
+        run: ctest --test-dir /tmp/defensegame-cpp-ci --output-on-failure
+
   verify:
     name: Server, data, and C# verification
     runs-on: ubuntu-24.04
